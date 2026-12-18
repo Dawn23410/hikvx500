@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hikvx500"
+version = "1.0.0"
+description = "Pure-Python control library for Hikrobot VX500 smart camera (GVCP/GenICam reverse-engineered, no vendor SDK required)"
+readme = "README.md"
+requires-python = ">=3.7"
+license = { file = "LICENSE" }
+authors = [{ name = "Dawn" }]
+keywords = ["hikrobot", "vx500", "gige vision", "gvcp", "genicam", "camera", "robot"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.optional-dependencies]
+numpy = ["numpy>=1.20"]
+opencv = ["numpy>=1.20", "opencv-python>=4.5"]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/Dawn23410/hikvx500"
+
+[project.scripts]
+hikvx500 = "hikvx500.cli:main"
+
+[tool.setuptools]
+packages = ["hikvx500"]
